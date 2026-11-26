@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fafafa">
+<title>Materias de las investigaciones administrativas</title>
+</head>
+<body style="margin:0;background:#fafafa;">
+<style>
+#vmt-root{box-sizing:border-box;max-width:900px;margin:0 auto;padding:14px 18px 12px;background:#fafafa;color:#1b2430;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.3;text-align:left}
+#vmt-root *{box-sizing:border-box}
+#vmt-root .vmt-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:2px solid #1b2430;padding-bottom:10px}
+#vmt-root .vmt-title{margin:0;padding:0;font-size:clamp(19px,2.6vw,28px);font-weight:800;letter-spacing:-.012em;line-height:1.12;color:#1b2430}
+#vmt-root .vmt-sub{margin:5px 0 0;font-size:clamp(12.5px,1.4vw,15px);color:#5f6b7a}
+#vmt-root .vmt-total{display:flex;align-items:center;gap:7px;flex:none}
+#vmt-root .vmt-big{font-size:clamp(38px,5vw,54px);font-weight:800;color:#0a2f5c;line-height:1;letter-spacing:-.02em}
+#vmt-root .vmt-cap{font-size:13px;font-weight:700;line-height:1.15}
+#vmt-root .vmt-cap small{display:block;font-weight:400;color:#5f6b7a;font-size:11.5px}
+#vmt-root .vmt-ctrl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:10px 0 2px;font-size:12px;color:#5f6b7a}
+#vmt-root .vmt-ctrl i{display:inline-block;width:10px;height:10px;margin-right:5px}
+#vmt-root .vmt-plot{position:relative;margin:26px 0 0 28px}
+#vmt-root .vmt-y{position:absolute;left:-28px;width:22px;text-align:right;font-size:11px;color:#5f6b7a;transform:translateY(50%)}
+#vmt-root .vmt-cols{position:relative;height:230px;display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:0 4px;border-top:1px solid #dde1e6;border-bottom:1.5px solid #9aa3ae;background-image:repeating-linear-gradient(to top,#dde1e6 0,#dde1e6 1px,transparent 1px,transparent 25%)}
+#vmt-root .vmt-col{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;outline:none;transition:opacity .15s}
+#vmt-root .vmt-col:focus-visible{outline:2px dashed #0a2f5c;outline-offset:1px}
+#vmt-root .vmt-v{font-size:19px;font-weight:800;margin-bottom:3px;opacity:0;transition:opacity .5s ease calc(var(--i)*70ms + 350ms)}
+#vmt-root .vmt-bar{width:100%;max-width:58px;height:0;background:#8aa0bd;transition:height .8s cubic-bezier(.2,.7,.2,1) calc(var(--i)*70ms)}
+#vmt-root .vmt-top .vmt-bar{background:#8c1d2f}
+#vmt-root.vmt-in .vmt-bar{height:var(--h)}
+#vmt-root.vmt-in .vmt-v{opacity:1}
+#vmt-root .vmt-badges{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;padding:0 4px;margin-top:6px}
+#vmt-root .vmt-b{justify-self:center;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border-radius:50%;background:#8aa0bd;color:#fff;font-size:11.5px;font-weight:800;flex:none;transition:opacity .15s}
+#vmt-root .vmt-b.vmt-top{background:#8c1d2f}
+#vmt-root .vmt-dim .vmt-col,#vmt-root .vmt-dim .vmt-badges .vmt-b,#vmt-root .vmt-dim .vmt-list li{opacity:.3}
+#vmt-root .vmt-dim .vmt-on{opacity:1!important}
+#vmt-root .vmt-col.vmt-on .vmt-bar{outline:2px solid #1b2430;outline-offset:1px}
+#vmt-root .vmt-tip{position:absolute;top:2px;right:2px;pointer-events:none;background:#1b2430;color:#fff;padding:8px 11px;border-radius:4px;font-size:12.5px;line-height:1.35;max-width:min(250px,68%);opacity:0;transition:opacity .12s;z-index:3}
+#vmt-root .vmt-tip.vmt-show{opacity:1}
+#vmt-root .vmt-tip b{display:block;font-size:13px;margin-bottom:2px}
+#vmt-root .vmt-tip em{font-style:normal;font-weight:800;font-size:15px}
+#vmt-root .vmt-det{margin-top:10px;border-top:1px solid #cfd4da;padding-top:8px}
+#vmt-root .vmt-det summary{cursor:pointer;font-size:11.5px;font-weight:700;letter-spacing:.07em;color:#374151;margin-bottom:6px}
+#vmt-root .vmt-list{list-style:none;margin:0;padding:0;columns:2;column-gap:26px}
+#vmt-root .vmt-list li{display:flex;align-items:flex-start;gap:8px;padding:4px 0;font-size:13px;break-inside:avoid;transition:opacity .15s}
+#vmt-root .vmt-list .vmt-b{margin-top:1px}
+#vmt-root .vmt-nm{flex:1}
+#vmt-root .vmt-top.vmt-nm{font-weight:700}
+#vmt-root .vmt-n{flex:none;color:#5f6b7a;font-size:12px;white-space:nowrap}
+#vmt-root .vmt-n b{color:#1b2430;font-size:14px;margin-right:3px}
+#vmt-root .vmt-note{margin:8px 0 0;padding-top:8px;border-top:1px solid #cfd4da;font-size:11.5px;color:#5f6b7a}
+#vmt-root .vmt-note b{color:#1b2430}
+@media (prefers-reduced-motion:reduce){#vmt-root .vmt-bar,#vmt-root .vmt-v{transition:none}}
+@media (max-width:640px){#vmt-root{padding:12px 10px 10px}
+#vmt-root .vmt-cols,#vmt-root .vmt-badges{gap:3px;padding:0 2px}
+#vmt-root .vmt-cols{height:190px}
+#vmt-root .vmt-v{font-size:14px}
+#vmt-root .vmt-b{width:19px;height:19px;font-size:10.5px}
+#vmt-root .vmt-list{columns:1}
+#vmt-root .vmt-list li{font-size:12.5px;padding:3px 0}}
+</style>
+<div id="vmt-root">
+<div class="vmt-head"><div><h2 class="vmt-title">¿Sobre qué materias se investigan los funcionarios?</h2><p class="vmt-sub">Distribución de 173 investigaciones administrativas según materia registrada</p></div><div class="vmt-total"><span class="vmt-big">173</span><span class="vmt-cap">casos<small>en total</small></span></div></div>
+<div class="vmt-ctrl"><span><i style="background:#8c1d2f"></i>La materia con más casos</span><span><i style="background:#8aa0bd"></i>Resto</span><span>N.º de investigaciones</span></div>
+<div class="vmt-plot"><div class="vmt-cols"></div><div class="vmt-badges"></div><div class="vmt-tip" aria-hidden="true"></div></div>
+<details class="vmt-det" open><summary>MATERIAS (NOMBRES COMPLETOS) · N.º Y % DEL TOTAL DE 173</summary><ol class="vmt-list"></ol></details>
+<noscript><p>Materia no especificada en el registro: 34. Acoso laboral, acoso sexual o violencia en el trabajo: 29. Gestión financiera, contable, contractual o de personal: 28. Administración y disposición de inmuebles fiscales: 26. Probidad y cumplimiento de deberes funcionarios: 23. Gestión documental, de información o de sistemas: 8. Hallazgos de fiscalización de la Contraloría General de la República, sin otra especificación en el registro: 8. Regularización y saneamiento de la pequeña propiedad raíz: 7. Pérdida, hurto o daño de bienes del servicio: 6. Tramitación de procedimientos administrativos o disciplinarios: 4.</p></noscript>
+<p class="vmt-note"><b>Nota:</b> categorías tal como figuran en el registro, sin agrupar ni reasignar casos; «Materia no especificada en el registro» se mantiene como categoría independiente. Porcentajes sobre el total de 173. Altura de las columnas proporcional a los casos (escala desde 0). Pasa el cursor, toca o usa Tab sobre cada columna para ver el detalle.</p>
+</div>
+<script>
+(function(){
+var root=document.getElementById('vmt-root');
+if(!root||root.getAttribute('data-vmt'))return;
+root.setAttribute('data-vmt','1');
+var D=[["Materia no especificada en el registro",34],["Acoso laboral, acoso sexual o violencia en el trabajo",29],["Gestión financiera, contable, contractual o de personal",28],["Administración y disposición de inmuebles fiscales",26],["Probidad y cumplimiento de deberes funcionarios",23],["Gestión documental, de información o de sistemas",8],["Hallazgos de fiscalización de la Contraloría General de la República, sin otra especificación en el registro",8],["Regularización y saneamiento de la pequeña propiedad raíz",7],["Pérdida, hurto o daño de bienes del servicio",6],["Tramitación de procedimientos administrativos o disciplinarios",4]];
+var T=173,MAX=40,plot=root.querySelector('.vmt-plot'),cols=root.querySelector('.vmt-cols'),bad=root.querySelector('.vmt-badges'),list=root.querySelector('.vmt-list'),tip=root.querySelector('.vmt-tip');
+var els=[],active=-1,touch=false,i;
+function pct(v){return(v/T*100).toFixed(1).replace('.',',')+' %';}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+function unit(v){return v===1?' investigación':' investigaciones';}
+function hide(){active=-1;root.classList.remove('vmt-dim');els.forEach(function(o){o.c.classList.remove('vmt-on');o.b.classList.remove('vmt-on');o.l.classList.remove('vmt-on');});tip.classList.remove('vmt-show');}
+function show(n){hide();active=n;var o=els[n],d=D[n];root.classList.add('vmt-dim');o.c.classList.add('vmt-on');o.b.classList.add('vmt-on');o.l.classList.add('vmt-on');
+tip.innerHTML='<b>'+esc(d[0])+'</b><em>'+d[1]+'</em>'+unit(d[1])+' · '+pct(d[1])+' del total de 173';tip.classList.add('vmt-show');}
+function bind(x,n,focusable){
+x.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(n);});
+x.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')hide();});
+x.addEventListener('pointerdown',function(e){touch=e.pointerType!=='mouse';if(touch){if(active===n)hide();else show(n);}});
+if(focusable){x.addEventListener('keydown',function(){touch=false;});x.addEventListener('focus',function(){if(!touch)show(n);});x.addEventListener('blur',function(){if(active===n)hide();});}}
+for(i=0;i<=MAX;i+=10){var y=document.createElement('span');y.className='vmt-y';y.style.bottom=(i/MAX*100)+'%';y.textContent=i;plot.appendChild(y);}
+D.forEach(function(d,n){
+var top=n<1?' vmt-top':'';
+var c=document.createElement('div');c.className='vmt-col'+top;c.tabIndex=0;c.setAttribute('role','img');
+c.setAttribute('aria-label',(n+1)+'. '+d[0]+': '+d[1]+unit(d[1])+', '+pct(d[1])+' del total de 173');
+c.style.setProperty('--h',(d[1]/MAX*100)+'%');c.style.setProperty('--i',n);
+c.innerHTML='<span class="vmt-v">'+d[1]+'</span><div class="vmt-bar"></div>';
+var b=document.createElement('span');b.className='vmt-b'+top;b.textContent=n+1;
+var l=document.createElement('li');
+l.innerHTML='<span class="vmt-b'+top+'">'+(n+1)+'</span><span class="vmt-nm'+top+'">'+esc(d[0])+'</span><span class="vmt-n"><b>'+d[1]+'</b>'+pct(d[1])+'</span>';
+cols.appendChild(c);bad.appendChild(b);list.appendChild(l);
+els.push({c:c,b:b,l:l});bind(c,n,true);bind(l,n,false);bind(b,n,false);});
+function go(){root.classList.add('vmt-in');}
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();io.disconnect();}},{threshold:.15});io.observe(plot);setTimeout(go,2500);}else{go();}
+})();
+</script>
+</body>
+</html>
